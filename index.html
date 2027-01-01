@@ -9,6 +9,10 @@
   <meta property="og:description" content="43 عطر عالمي وشرقي بـ 4 أحجام + خصم 50% على العطر الثالث + سبح ديجيتال أصلية. الدفع عند الاستلام وتوصيل لكل محافظات مصر." />
   <meta property="og:url" content="https://athar-store-eg.github.io/" />
   <meta property="og:image" content="https://athar-store-eg.github.io/og-cover.jpg" />
+  <meta property="og:image:secure_url" content="https://athar-store-eg.github.io/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="أثر | ATHAR Store" />
   <meta name="twitter:description" content="عطور ثابتة وسبح ديجيتال فاخرة — خصم 50% على العطر الثالث." />
@@ -133,6 +137,10 @@
         <button id="langToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-sand-300 bg-white/90 hover:border-gold-500 text-ink-900 text-xs font-bold transition-colors">
           <i data-lucide="globe" class="w-3.5 h-3.5 text-gold-600"></i>
           <span id="langToggleLabel">EN</span>
+        </button>
+
+        <button id="shareStoreBtn" type="button" title="مشاركة رابط المتجر" aria-label="Share Store" class="p-2.5 rounded-full border border-sand-300 bg-white/80 hover:border-gold-500 hover:text-gold-600 text-ink-800 transition-colors">
+          <i data-lucide="share-2" class="w-4 h-4"></i>
         </button>
 
         <button id="openSearchBtn" type="button" aria-label="Search" class="p-2.5 rounded-full border border-sand-300 bg-white/80 hover:border-gold-500 text-ink-800 transition-colors">
@@ -942,7 +950,7 @@
         revSubmitBtn: "نشر التقييم في الصفحة",
         revWaBtn: "إرسال لواتساب أثر",
         cartAddMoreBtn: "+ أضف عطر",
-        toastShareCopied: "تم نسخ رابط العطر المباشر — جاهز للمشاركة!",
+        toastShareCopied: "تم نسخ رسالة العطر والرابط — جاهزة للإرسال على واتساب!",
         toastRevAdded: "شكراً لك! تم نشر تقييمك بنجاح",
         toastRevFill: "من فضلك اكتب اسمك ورأيك في العطر أولاً",
         detailsBtn: "التفاصيل",
@@ -1460,11 +1468,14 @@
         const stockCls = isOut ? "bg-red-100 text-red-700" : (isLow ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800");
 
         return `
-          <article class="product-card bg-white rounded-2xl border border-sand-300/80 overflow-hidden flex flex-col ${isOut ? 'opacity-80' : ''}">
+          <article id="tasbeeh-${item.id}" class="product-card bg-white rounded-2xl border border-sand-300/80 overflow-hidden flex flex-col transition-all duration-300 ${isOut ? 'opacity-80' : ''}">
             <div class="relative aspect-square bg-sand-100 overflow-hidden">
               <img src="${item.image}" alt="${name}" class="w-full h-full object-cover ${isOut ? 'grayscale-[30%]' : ''}" loading="lazy" />
               <span class="absolute top-3 rtl:right-3 ltr:left-3 px-2.5 py-1 rounded-full text-[11px] font-bold ${stockCls}">${stockText}</span>
               ${item.oldPrice ? `<span class="absolute top-3 rtl:left-3 ltr:right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-ink-900 text-gold-400">${t("saleTag")}</span>` : ''}
+              <button type="button" data-share-tasbeeh="${item.id}" title="${isEn ? 'Share product' : 'مشاركة المنتج'}" aria-label="${isEn ? 'Share product' : 'مشاركة المنتج'}" class="absolute bottom-3 rtl:left-3 ltr:right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-ink-900 hover:text-gold-400 text-ink-700 border border-sand-300/80 flex items-center justify-center shadow-xs transition-colors">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              </button>
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between gap-3">
               <div>
@@ -1924,6 +1935,11 @@
       });
 
       document.getElementById("tasbeehGrid").addEventListener("click", e => {
+        const shareBtn = e.target.closest("[data-share-tasbeeh]");
+        if (shareBtn) {
+          shareTasbeehLink(shareBtn.dataset.shareTasbeeh);
+          return;
+        }
         const addBtn = e.target.closest("[data-add-tasbeeh]");
         if (!addBtn || addBtn.disabled) return;
         const item = TASBEEH_PRODUCTS.find(x => x.id === addBtn.dataset.addTasbeeh);
@@ -2117,9 +2133,43 @@
     }
 
     function sharePerfumeLink(perfumeId) {
+      const p = PERFUMES.find(x => x.id === perfumeId);
       const base = "https://athar-store-eg.github.io/";
       const url = `${base}?p=${encodeURIComponent(perfumeId)}`;
-      copyTextSafe(url, t("toastShareCopied"));
+      if (!p) {
+        copyTextSafe(url, t("toastShareCopied"));
+        return;
+      }
+      const isEn = state.lang === "en";
+      const sz = state.selectedSizes[p.id] || state.defaultSize;
+      const price = p.prices[sz];
+      const minPrice = p.prices[10];
+      const shareText = isEn
+        ? [
+            `✨ ${p.nameEn} — ATHAR Store`,
+            `🌿 ${p.notesEn}`,
+            `💎 ${sz}ml: ${price} EGP (Sizes from ${minPrice} EGP — 10 / 30 / 50 / 100ml)`,
+            `🎁 Official Offer: Automatic 50% OFF the 3rd perfume!`,
+            `👇 View & order directly:`,
+            url
+          ].join("\n")
+        : [
+            `✨ عطر ${p.nameAr} — متجر أثر (ATHAR)`,
+            `🌿 ${p.notesAr}`,
+            `💎 حجم ${sz} مل: ${price} ج.م (متوفر من ${minPrice} ج.م — 10 / 30 / 50 / 100 مل)`,
+            `🎁 عرض أثر: خصم 50% تلقائياً على العطر الثالث!`,
+            `👇 تفاصيل العطر والطلب المباشر:`,
+            url
+          ].join("\n");
+
+      if (navigator.share) {
+        navigator.share({
+          title: isEn ? `${p.nameEn} — ATHAR Store` : `عطر ${p.nameAr} — متجر أثر`,
+          text: shareText
+        }).catch(() => copyTextSafe(shareText, t("toastShareCopied")));
+      } else {
+        copyTextSafe(shareText, t("toastShareCopied"));
+      }
     }
 
     function jumpToPerfume(perfumeId) {
@@ -2138,6 +2188,93 @@
       }, 120);
     }
 
+    function shareTasbeehLink(itemId) {
+      const item = TASBEEH_PRODUCTS.find(x => x.id === itemId);
+      const base = "https://athar-store-eg.github.io/";
+      const url = `${base}?t=${encodeURIComponent(itemId)}`;
+      if (!item) {
+        copyTextSafe(url, t("toastShareCopied"));
+        return;
+      }
+      const isEn = state.lang === "en";
+      const priceLine = isEn
+        ? `💎 Price: ${item.price} EGP${item.oldPrice ? ` (instead of ${item.oldPrice} EGP)` : ""}`
+        : `💎 السعر: ${item.price} ج.م${item.oldPrice ? ` (بدل ${item.oldPrice} ج.م)` : ""}`;
+      const shareText = isEn
+        ? [
+            `✨ ${item.nameEn} — ATHAR Store`,
+            `📿 ${item.subEn}`,
+            priceLine,
+            `🚚 Cash on delivery across all 27 Egyptian governorates`,
+            `👇 Order directly here:`,
+            url
+          ].join("\n")
+        : [
+            `✨ ${item.nameAr} — متجر أثر (ATHAR)`,
+            `📿 ${item.subAr}`,
+            priceLine,
+            `🚚 الدفع عند الاستلام + توصيل لباب البيت لـ 27 محافظة`,
+            `👇 اطلبها مباشرة من هنا:`,
+            url
+          ].join("\n");
+
+      if (navigator.share) {
+        navigator.share({
+          title: isEn ? `${item.nameEn} — ATHAR Store` : `${item.nameAr} — متجر أثر`,
+          text: shareText
+        }).catch(() => copyTextSafe(shareText, t("toastShareCopied")));
+      } else {
+        copyTextSafe(shareText, t("toastShareCopied"));
+      }
+    }
+
+    function shareStoreLink() {
+      const url = "https://athar-store-eg.github.io/";
+      const isEn = state.lang === "en";
+      const shareText = isEn
+        ? [
+            `✨ ATHAR Store — Luxury Perfumes & Digital Tasbeeh`,
+            `🌿 43 International & Oriental Perfumes (10 / 30 / 50 / 100ml)`,
+            `📿 Selected Digital Tasbeeh & Rings`,
+            `🎁 Official Offer: Automatic 50% OFF the 3rd perfume!`,
+            `🚚 Cash on delivery across all 27 Egyptian governorates`,
+            `👇 Browse & order now:`,
+            url
+          ].join("\n")
+        : [
+            `✨ متجر أثر للعطور والسبح الفاخرة (ATHAR)`,
+            `🌿 43 عطر عالمي وشرقي بـ 4 أحجام (10 / 30 / 50 / 100 مل)`,
+            `📿 تشكيلة راقية من السبح الديجيتال والخواتم`,
+            `🎁 عرض أثر الرسمي: خصم 50% تلقائياً على العطر الثالث!`,
+            `🚚 الدفع عند الاستلام + توصيل لـ 27 محافظة في مصر`,
+            `👇 تصفح المتجر واطلب الآن:`,
+            url
+          ].join("\n");
+
+      const toastMsg = isEn ? "Store message & link copied!" : "تم نسخ رسالة المتجر والرابط — جاهزة للمشاركة!";
+      if (navigator.share) {
+        navigator.share({
+          title: isEn ? "ATHAR Store — Luxury Perfumes & Tasbeeh" : "متجر أثر — ATHAR Store",
+          text: shareText
+        }).catch(() => copyTextSafe(shareText, toastMsg));
+      } else {
+        copyTextSafe(shareText, toastMsg);
+      }
+    }
+
+    function jumpToTasbeeh(itemId) {
+      state.activeTasbeehCat = "all";
+      renderTasbeeh();
+      setTimeout(() => {
+        const card = document.getElementById(`tasbeeh-${itemId}`);
+        if (!card) return;
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("ring-2", "ring-gold-500", "shadow-lg");
+        setTimeout(() => card.classList.remove("ring-2", "ring-gold-500", "shadow-lg"), 2600);
+        trackEvent("ViewContent", { content_id: itemId });
+      }, 150);
+    }
+
     function checkDeepLink() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -2148,6 +2285,14 @@
         if (pid && PERFUMES.some(x => x.id === pid)) {
           jumpToPerfume(pid);
           setTimeout(() => openPerfumeDetail(pid), 320);
+          return;
+        }
+        let tid = params.get("t");
+        if (!tid && window.location.hash && window.location.hash.startsWith("#tasbeeh-")) {
+          tid = window.location.hash.replace("#tasbeeh-", "");
+        }
+        if (tid && TASBEEH_PRODUCTS.some(x => x.id === tid)) {
+          jumpToTasbeeh(tid);
         }
       } catch (e) {}
     }
@@ -2674,6 +2819,10 @@ Review: ${comment}`
     }
 
     function bindUxPolishEvents() {
+      // Header Share Store button
+      const shareStoreBtn = document.getElementById("shareStoreBtn");
+      if (shareStoreBtn) shareStoreBtn.addEventListener("click", shareStoreLink);
+
       // Back to Top visibility & click
       const btt = document.getElementById("backToTopBtn");
       if (btt) {
