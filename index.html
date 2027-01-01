@@ -799,6 +799,42 @@
     </div>
   </div>
 
+  <!-- Sleek In-Page Share Modal (Direct WhatsApp + Facebook + Copy) -->
+  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-sand-300 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-gold-500/15 text-gold-600 flex items-center justify-center">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+          </div>
+          <h3 id="shareModalTitle" class="font-bold text-base text-ink-900">مشاركة المنتج</h3>
+        </div>
+        <button id="closeShareModalBtn" type="button" aria-label="Close" class="p-1.5 rounded-full hover:bg-sand-200 text-ink-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <pre id="sharePreviewBox" class="bg-sand-100 border border-sand-300 rounded-2xl p-3.5 text-xs text-ink-800 whitespace-pre-wrap leading-relaxed font-sans max-h-52 overflow-y-auto"></pre>
+
+      <div class="space-y-2.5">
+        <a id="shareWhatsAppLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+          <svg viewBox="0 0 32 32" fill="currentColor" class="w-4 h-4 shrink-0" aria-hidden="true"><path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.523.72 4.88 1.964 6.876L3.25 29l6.3-1.652A12.93 12.93 0 0 0 16.004 29C23.176 29 29 23.176 29 16.004 29 8.832 23.176 3 16.004 3zm0 23.62c-2.06 0-3.982-.604-5.6-1.644l-.402-.254-3.738.98.998-3.644-.262-.416a10.556 10.556 0 0 1-1.616-5.638c0-5.856 4.764-10.62 10.62-10.62 5.856 0 10.62 4.764 10.62 10.62 0 5.856-4.764 10.62-10.62 10.62zm5.826-7.954c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.52-.536-.716-.546h-.61c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.46.208 2.01.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.386.186-1.518-.08-.132-.292-.212-.612-.372z"/></svg>
+          <span id="shareWaLabel">مشاركة على واتساب</span>
+        </a>
+        <div class="flex gap-2.5">
+          <a id="shareFacebookLink" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 shrink-0" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>
+            <span id="shareFbLabel">فيسبوك</span>
+          </a>
+          <button id="shareCopyBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-ink-900 hover:bg-ink-800 text-sand-100 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-gold-400"></i>
+            <span id="shareCopyLabel">نسخ الرسالة والرابط</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
 
@@ -2132,6 +2168,41 @@
       }
     }
 
+    let activeSharePayload = { text: "", url: "", toast: "" };
+
+    function openShareModal(title, shareText, url, toastMsg) {
+      const isEn = state.lang === "en";
+      activeSharePayload = { text: shareText, url, toast: toastMsg || t("toastShareCopied") };
+      const titleEl = document.getElementById("shareModalTitle");
+      const previewEl = document.getElementById("sharePreviewBox");
+      const waLink = document.getElementById("shareWhatsAppLink");
+      const fbLink = document.getElementById("shareFacebookLink");
+      const waLbl = document.getElementById("shareWaLabel");
+      const fbLbl = document.getElementById("shareFbLabel");
+      const cpLbl = document.getElementById("shareCopyLabel");
+      if (titleEl) titleEl.textContent = title;
+      if (previewEl) previewEl.textContent = shareText;
+      if (waLink) waLink.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      if (fbLink) fbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+      if (waLbl) waLbl.textContent = isEn ? "Share on WhatsApp" : "مشاركة على واتساب";
+      if (fbLbl) fbLbl.textContent = isEn ? "Facebook" : "فيسبوك";
+      if (cpLbl) cpLbl.textContent = isEn ? "Copy Message & Link" : "نسخ الرسالة والرابط";
+      const modal = document.getElementById("shareModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeShareModal() {
+      const modal = document.getElementById("shareModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
     function sharePerfumeLink(perfumeId) {
       const p = PERFUMES.find(x => x.id === perfumeId);
       const base = "https://athar-store-eg.github.io/";
@@ -2162,14 +2233,12 @@
             url
           ].join("\n");
 
-      if (navigator.share) {
-        navigator.share({
-          title: isEn ? `${p.nameEn} — ATHAR Store` : `عطر ${p.nameAr} — متجر أثر`,
-          text: shareText
-        }).catch(() => copyTextSafe(shareText, t("toastShareCopied")));
-      } else {
-        copyTextSafe(shareText, t("toastShareCopied"));
-      }
+      openShareModal(
+        isEn ? `Share ${p.nameEn}` : `مشاركة عطر ${p.nameAr}`,
+        shareText,
+        url,
+        t("toastShareCopied")
+      );
     }
 
     function jumpToPerfume(perfumeId) {
@@ -2218,14 +2287,12 @@
             url
           ].join("\n");
 
-      if (navigator.share) {
-        navigator.share({
-          title: isEn ? `${item.nameEn} — ATHAR Store` : `${item.nameAr} — متجر أثر`,
-          text: shareText
-        }).catch(() => copyTextSafe(shareText, t("toastShareCopied")));
-      } else {
-        copyTextSafe(shareText, t("toastShareCopied"));
-      }
+      openShareModal(
+        isEn ? `Share ${item.nameEn}` : `مشاركة ${item.nameAr}`,
+        shareText,
+        url,
+        t("toastShareCopied")
+      );
     }
 
     function shareStoreLink() {
@@ -2252,14 +2319,12 @@
           ].join("\n");
 
       const toastMsg = isEn ? "Store message & link copied!" : "تم نسخ رسالة المتجر والرابط — جاهزة للمشاركة!";
-      if (navigator.share) {
-        navigator.share({
-          title: isEn ? "ATHAR Store — Luxury Perfumes & Tasbeeh" : "متجر أثر — ATHAR Store",
-          text: shareText
-        }).catch(() => copyTextSafe(shareText, toastMsg));
-      } else {
-        copyTextSafe(shareText, toastMsg);
-      }
+      openShareModal(
+        isEn ? "Share ATHAR Store" : "مشاركة متجر أثر",
+        shareText,
+        url,
+        toastMsg
+      );
     }
 
     function jumpToTasbeeh(itemId) {
@@ -2819,6 +2884,17 @@ Review: ${comment}`
     }
 
     function bindUxPolishEvents() {
+      // Share Modal events
+      const shareModal = document.getElementById("shareModal");
+      const closeShareBtn = document.getElementById("closeShareModalBtn");
+      const shareCopyBtn = document.getElementById("shareCopyBtn");
+      if (closeShareBtn) closeShareBtn.addEventListener("click", closeShareModal);
+      if (shareModal) shareModal.addEventListener("click", e => { if (e.target === shareModal) closeShareModal(); });
+      if (shareCopyBtn) shareCopyBtn.addEventListener("click", () => {
+        copyTextSafe(activeSharePayload.text, activeSharePayload.toast);
+        closeShareModal();
+      });
+
       // Header Share Store button
       const shareStoreBtn = document.getElementById("shareStoreBtn");
       if (shareStoreBtn) shareStoreBtn.addEventListener("click", shareStoreLink);
