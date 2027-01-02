@@ -1436,6 +1436,45 @@
       return result;
     }
 
+    function detectOrderSource() {
+      const mapCode = raw => {
+        const v = String(raw || "").trim().toLowerCase();
+        if (v === "fb" || v === "facebook" || v === "meta" || v === "ig" || v === "instagram") return "فيسبوك";
+        if (v === "tt" || v === "tiktok") return "تيك توك";
+        if (v === "wa" || v === "whatsapp") return "واتساب";
+        if (v === "web" || v === "site" || v === "website") return "الموقع";
+        return "";
+      };
+      const saveAndReturn = val => {
+        try { sessionStorage.setItem("athar_order_source", val); } catch (e) {}
+        return val;
+      };
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fromUrl = mapCode(params.get("src") || params.get("utm_source"));
+        if (fromUrl) return saveAndReturn(fromUrl);
+        if (params.has("fbclid")) return saveAndReturn("فيسبوك");
+        if (params.has("ttclid")) return saveAndReturn("تيك توك");
+
+        const ref = String(document.referrer || "").toLowerCase();
+        if (ref.includes("facebook.com") || ref.includes("fb.com") || ref.includes("fb.me") || ref.includes("instagram.com")) {
+          return saveAndReturn("فيسبوك");
+        }
+        if (ref.includes("tiktok.com")) return saveAndReturn("تيك توك");
+        if (ref.includes("whatsapp.com") || ref.includes("wa.me")) return saveAndReturn("واتساب");
+
+        const ua = String(navigator.userAgent || "");
+        if (/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(ua)) return saveAndReturn("فيسبوك");
+        if (/TikTok|BytedanceWebview|musical_ly/i.test(ua)) return saveAndReturn("تيك توك");
+        if (/WhatsApp/i.test(ua)) return saveAndReturn("واتساب");
+
+        const saved = sessionStorage.getItem("athar_order_source");
+        if (saved) return saved;
+      } catch (e) {}
+      return "الموقع";
+    }
+    const ACTIVE_ORDER_SOURCE = detectOrderSource();
+
     async function syncLiveStockFromSheet() {
       if (!ATHAR_CONFIG.ordersWebhookUrl) return;
       try {
@@ -2267,6 +2306,7 @@
             shipping: totals.shipping,
             total: totals.grandTotal,
             paymentMethod: payment,
+            source: ACTIVE_ORDER_SOURCE || "الموقع",
             notes: `طريقة الدفع: ${payment}`,
             items: buildStructuredOrderItems(state.cart, totals.promoDiscount)
           };
