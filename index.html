@@ -729,12 +729,35 @@
       <div id="orderSyncStatus" class="rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
         تم تسجيل طلبك تلقائياً في نظام أثر وسنتواصل معك للتأكيد.
       </div>
-      <pre id="orderSummaryText" class="bg-sand-100 border border-sand-300 rounded-2xl p-4 text-xs text-ink-800 whitespace-pre-wrap leading-relaxed font-sans max-h-64 overflow-y-auto"></pre>
+      <div id="orderDepositBox" class="rounded-2xl bg-amber-50/90 border border-amber-200 p-3.5 space-y-2 text-xs text-ink-800">
+        <div class="font-bold text-amber-900 flex items-center gap-1.5">
+          <i data-lucide="wallet" class="w-4 h-4 text-amber-700 shrink-0"></i>
+          <span data-i18n="depositBoxTitle">لتأكيد وتفعيل الشحن: عربون جدية حجز 50 ج.م</span>
+        </div>
+        <p class="text-[11px] text-ink-700 leading-relaxed" data-i18n="depositBoxSub">برجاء تحويل 50 ج.م (تُخصم من الإجمالي) على أحد الرقمين بالأسفل وإرسال صورة التحويل على واتساب أثر:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+          <button type="button" data-copy-num="01125712259" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-amber-200 hover:border-gold-500 transition-colors text-start">
+            <div>
+              <div class="text-[10px] font-bold text-ink-500" data-i18n="instapayLabel">إنستا باي (InstaPay)</div>
+              <div class="font-num font-extrabold text-xs text-ink-900">01125712259</div>
+            </div>
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-gold-600 shrink-0"></i>
+          </button>
+          <button type="button" data-copy-num="01109539588" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-amber-200 hover:border-gold-500 transition-colors text-start">
+            <div>
+              <div class="text-[10px] font-bold text-ink-500" data-i18n="walletLabel">محفظة إلكترونية</div>
+              <div class="font-num font-extrabold text-xs text-ink-900">01109539588</div>
+            </div>
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-gold-600 shrink-0"></i>
+          </button>
+        </div>
+      </div>
+      <pre id="orderSummaryText" class="bg-sand-100 border border-sand-300 rounded-2xl p-4 text-xs text-ink-800 whitespace-pre-wrap leading-relaxed font-sans max-h-48 overflow-y-auto"></pre>
 
       <div class="space-y-2.5">
         <a id="whatsappOrderBtn" href="https://wa.me/201109539588" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
           <svg viewBox="0 0 32 32" fill="currentColor" class="w-4 h-4 shrink-0" aria-hidden="true"><path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.523.72 4.88 1.964 6.876L3.25 29l6.3-1.652A12.93 12.93 0 0 0 16.004 29C23.176 29 29 23.176 29 16.004 29 8.832 23.176 3 16.004 3zm0 23.62c-2.06 0-3.982-.604-5.6-1.644l-.402-.254-3.738.98.998-3.644-.262-.416a10.556 10.556 0 0 1-1.616-5.638c0-5.856 4.764-10.62 10.62-10.62 5.856 0 10.62 4.764 10.62 10.62 0 5.856-4.764 10.62-10.62 10.62zm5.826-7.954c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.52-.536-.716-.546h-.61c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.46.208 2.01.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.386.186-1.518-.08-.132-.292-.212-.612-.372z"/></svg>
-          <span data-i18n="sendWaOrderBtn">تأكيد إضافي عبر واتساب (اختياري)</span>
+          <span data-i18n="sendWaOrderBtn">إرسال صورة تحويل العربون وتأكيد الطلب على واتساب</span>
         </a>
         <div class="flex gap-2.5">
           <button id="copyOrderBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-ink-900 hover:bg-ink-800 text-sand-100 font-bold text-xs flex items-center justify-center gap-1.5">
@@ -910,7 +933,11 @@
         genMen: "رجالي",
         genWomen: "حريمي",
         genUnisex: "للجنسين",
-        sendWaOrderBtn: "تأكيد إضافي عبر واتساب (اختياري)",
+        sendWaOrderBtn: "إرسال صورة تحويل العربون وتأكيد الطلب على واتساب",
+        depositBoxTitle: "لتأكيد وتفعيل الشحن: عربون جدية حجز 50 ج.م",
+        depositBoxSub: "برجاء تحويل 50 ج.م (تُخصم من الإجمالي) على أحد الرقمين بالأسفل وإرسال صورة التحويل على واتساب أثر:",
+        instapayLabel: "إنستا باي (InstaPay)",
+        walletLabel: "محفظة إلكترونية",
         waFloatBtn: "تواصل واتساب",
         offersTag: "عروض حقيقية ومباشرة",
         offersHeading: "عروض أثر الرسمية",
@@ -1071,7 +1098,11 @@
         genMen: "Men",
         genWomen: "Women",
         genUnisex: "Unisex",
-        sendWaOrderBtn: "Optional: Send Copy on WhatsApp",
+        sendWaOrderBtn: "Send Deposit Receipt & Confirm on WhatsApp",
+        depositBoxTitle: "Order Activation: 50 EGP Booking Deposit",
+        depositBoxSub: "Please transfer 50 EGP (deducted from your total) to either number below and send the receipt on WhatsApp:",
+        instapayLabel: "InstaPay",
+        walletLabel: "E-Wallet",
         waFloatBtn: "WhatsApp Us",
         offersTag: "Real Direct Offers",
         offersHeading: "Official ATHAR Offers",
@@ -1319,7 +1350,10 @@
       tiktokUrl: "https://www.tiktok.com/@athar_store21",
       metaPixelId: "1660599028609724",
       tiktokPixelId: "",
-      ordersWebhookUrl: "https://script.google.com/macros/s/AKfycbzpJKrVCFfWEzcAmNUl7lNhmUcIVzQj5-1odvVQxhg2-AqMwrZZyd9GJ0WaJkqlnsh5Ew/exec"
+      ordersWebhookUrl: "https://script.google.com/macros/s/AKfycbzpJKrVCFfWEzcAmNUl7lNhmUcIVzQj5-1odvVQxhg2-AqMwrZZyd9GJ0WaJkqlnsh5Ew/exec",
+      instapayNumber: "01125712259",
+      walletNumber: "01109539588",
+      depositAmount: 50
     };
 
     const SHEET_BOTTLE_MAP = {
@@ -2384,6 +2418,13 @@
         closeOrderModal();
         showToast(t("toastThanks"));
         setTimeout(() => openFeedbackModal(), 450);
+      });
+
+      document.querySelectorAll("[data-copy-num]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const num = btn.dataset.copyNum;
+          copyTextSafe(num, state.lang === "en" ? `Copied ${num}` : `تم نسخ الرقم ${num}`);
+        });
       });
 
       document.getElementById("copyOrderBtn").addEventListener("click", () => {
