@@ -799,53 +799,35 @@
     </div>
   </div>
 
-  <!-- Luxury Product Card Share Modal (Visual Card Image + Clean WhatsApp Text) -->
-  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-ink-900/65 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-sand-300 space-y-4">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-full bg-gold-500/15 text-gold-600 flex items-center justify-center">
-            <i data-lucide="share-2" class="w-4 h-4"></i>
-          </div>
-          <h3 id="shareModalTitle" class="font-bold text-base text-ink-900">مشاركة كارت المنتج</h3>
-        </div>
-        <button id="closeShareModalBtn" type="button" aria-label="Close" class="p-1.5 rounded-full hover:bg-sand-200 text-ink-600">
+  <!-- Minimalist 1-Tap Luxury Share Modal -->
+  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-900/65 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-4 sm:p-5 shadow-2xl border border-sand-300 space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="shareModalTitle" class="font-bold text-sm text-ink-900 truncate">مشاركة المنتج</h3>
+        <button id="closeShareModalBtn" type="button" aria-label="Close" class="p-1.5 rounded-full hover:bg-sand-200 text-ink-600 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <!-- Generated Luxury Product Card Preview -->
-      <div class="rounded-2xl overflow-hidden border border-sand-300 bg-sand-100 shadow-xs">
+      <div class="rounded-2xl overflow-hidden border border-sand-200 bg-sand-100">
         <img id="shareCardPreviewImg" src="" alt="ATHAR Share Card" class="w-full h-auto block" />
       </div>
 
-      <div class="grid grid-cols-2 gap-2">
-        <button id="shareCopyImgBtn" type="button" class="py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-ink-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-xs">
-          <i data-lucide="image" class="w-4 h-4"></i>
-          <span id="shareCopyImgLabel">نسخ الصورة (للصق في واتساب)</span>
-        </button>
-        <button id="shareDownloadImgBtn" type="button" class="py-2.5 px-3 rounded-xl bg-ink-900 hover:bg-ink-800 text-sand-100 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
-          <i data-lucide="download" class="w-4 h-4 text-gold-400"></i>
-          <span id="shareDownloadImgLabel">تحميل كارت الصورة</span>
-        </button>
-      </div>
+      <button id="shareDirectBtn" type="button" class="w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+        <svg viewBox="0 0 32 32" fill="currentColor" class="w-4 h-4 shrink-0" aria-hidden="true"><path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.523.72 4.88 1.964 6.876L3.25 29l6.3-1.652A12.93 12.93 0 0 0 16.004 29C23.176 29 29 23.176 29 16.004 29 8.832 23.176 3 16.004 3zm0 23.62c-2.06 0-3.982-.604-5.6-1.644l-.402-.254-3.738.98.998-3.644-.262-.416a10.556 10.556 0 0 1-1.616-5.638c0-5.856 4.764-10.62 10.62-10.62 5.856 0 10.62 4.764 10.62 10.62 0 5.856-4.764 10.62-10.62 10.62zm5.826-7.954c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.52-.536-.716-.546h-.61c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.46.208 2.01.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.386.186-1.518-.08-.132-.292-.212-.612-.372z"/></svg>
+        <span id="shareDirectLabel">مشاركة الصورة والرابط الآن</span>
+      </button>
 
-      <pre id="sharePreviewBox" class="bg-sand-100 border border-sand-300 rounded-2xl p-3 text-[11px] text-ink-800 whitespace-pre-wrap leading-relaxed font-sans max-h-36 overflow-y-auto"></pre>
-
-      <div class="space-y-2">
-        <a id="shareWhatsAppLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
-          <svg viewBox="0 0 32 32" fill="currentColor" class="w-4 h-4 shrink-0" aria-hidden="true"><path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.523.72 4.88 1.964 6.876L3.25 29l6.3-1.652A12.93 12.93 0 0 0 16.004 29C23.176 29 29 23.176 29 16.004 29 8.832 23.176 3 16.004 3zm0 23.62c-2.06 0-3.982-.604-5.6-1.644l-.402-.254-3.738.98.998-3.644-.262-.416a10.556 10.556 0 0 1-1.616-5.638c0-5.856 4.764-10.62 10.62-10.62 5.856 0 10.62 4.764 10.62 10.62 0 5.856-4.764 10.62-10.62 10.62zm5.826-7.954c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.52-.536-.716-.546h-.61c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.46.208 2.01.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.386.186-1.518-.08-.132-.292-.212-.612-.372z"/></svg>
-          <span id="shareWaLabel">إرسال الرسالة والرابط على واتساب</span>
-        </a>
-        <div class="flex gap-2">
-          <button id="shareCopyBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-sand-200 hover:bg-sand-300 text-ink-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span id="shareCopyLabel">نسخ الرسالة والرابط</span>
-          </button>
-          <a id="shareFacebookLink" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
-            <span id="shareFbLabel">فيسبوك</span>
-          </a>
-        </div>
+      <div class="flex items-center justify-center gap-4 pt-0.5 text-xs font-semibold text-ink-600">
+        <button id="shareCopyBtn" type="button" class="inline-flex items-center gap-1.5 hover:text-ink-900 transition-colors">
+          <i data-lucide="link" class="w-3.5 h-3.5 text-gold-600"></i>
+          <span id="shareCopyLabel">نسخ الرابط</span>
+        </button>
+        <span class="text-sand-300">|</span>
+        <button id="shareDownloadImgBtn" type="button" class="inline-flex items-center gap-1.5 hover:text-ink-900 transition-colors">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-gold-600"></i>
+          <span id="shareDownloadImgLabel">حفظ الصورة</span>
+        </button>
       </div>
     </div>
   </div>
@@ -2211,6 +2193,7 @@
       canvas.width = W;
       canvas.height = H;
       const ctx = canvas.getContext("2d");
+      ctx.direction = card.isEn ? "ltr" : "rtl";
 
       // Warm luxury sand background
       const bgGrad = ctx.createLinearGradient(0, 0, W, H);
@@ -2322,25 +2305,15 @@
         dataUrl: ""
       };
       const titleEl = document.getElementById("shareModalTitle");
-      const previewEl = document.getElementById("sharePreviewBox");
       const previewImg = document.getElementById("shareCardPreviewImg");
-      const waLink = document.getElementById("shareWhatsAppLink");
-      const fbLink = document.getElementById("shareFacebookLink");
-      const waLbl = document.getElementById("shareWaLabel");
-      const fbLbl = document.getElementById("shareFbLabel");
+      const directLbl = document.getElementById("shareDirectLabel");
       const cpLbl = document.getElementById("shareCopyLabel");
-      const cpImgLbl = document.getElementById("shareCopyImgLabel");
       const dlImgLbl = document.getElementById("shareDownloadImgLabel");
 
       if (titleEl) titleEl.textContent = title;
-      if (previewEl) previewEl.textContent = shareText;
-      if (waLink) waLink.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-      if (fbLink) fbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-      if (waLbl) waLbl.textContent = isEn ? "Send Message & Link on WhatsApp" : "إرسال الرسالة والرابط على واتساب";
-      if (fbLbl) fbLbl.textContent = isEn ? "Facebook" : "فيسبوك";
-      if (cpLbl) cpLbl.textContent = isEn ? "Copy Text & Link" : "نسخ الرسالة والرابط";
-      if (cpImgLbl) cpImgLbl.textContent = isEn ? "Copy Card Image" : "نسخ الصورة (للصق في واتساب)";
-      if (dlImgLbl) dlImgLbl.textContent = isEn ? "Download Card" : "تحميل كارت الصورة";
+      if (directLbl) directLbl.textContent = isEn ? "Share Image & Link Now" : "مشاركة الصورة والرابط الآن";
+      if (cpLbl) cpLbl.textContent = isEn ? "Copy Link" : "نسخ الرابط";
+      if (dlImgLbl) dlImgLbl.textContent = isEn ? "Save Image" : "حفظ الصورة";
 
       const modal = document.getElementById("shareModal");
       if (modal) {
@@ -3066,28 +3039,41 @@ Review: ${comment}`
       if (closeShareBtn) closeShareBtn.addEventListener("click", closeShareModal);
       if (shareModal) shareModal.addEventListener("click", e => { if (e.target === shareModal) closeShareModal(); });
       if (shareCopyBtn) shareCopyBtn.addEventListener("click", () => {
-        copyTextSafe(activeSharePayload.text, activeSharePayload.toast);
+        copyTextSafe(activeSharePayload.url, state.lang === "en" ? "Direct link copied!" : "تم نسخ الرابط المباشر!");
       });
 
-      const shareCopyImgBtn = document.getElementById("shareCopyImgBtn");
-      if (shareCopyImgBtn) {
-        shareCopyImgBtn.addEventListener("click", async () => {
-          if (!activeSharePayload.dataUrl) return;
-          try {
-            const res = await fetch(activeSharePayload.dataUrl);
-            const blob = await res.blob();
-            if (navigator.clipboard && window.ClipboardItem) {
-              await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-              showToast(state.lang === "en" ? "Product card copied! Paste (Ctrl+V) in WhatsApp." : "تم نسخ صورة الكارت! اعمل لصق (Ctrl+V) مباشرة في واتساب.");
-              return;
+      const shareDirectBtn = document.getElementById("shareDirectBtn");
+      if (shareDirectBtn) {
+        shareDirectBtn.addEventListener("click", async () => {
+          const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+          // On Mobile: share the actual PNG card image + caption + link together in 1 tap!
+          if (isMobile && activeSharePayload.dataUrl && navigator.share) {
+            try {
+              const res = await fetch(activeSharePayload.dataUrl);
+              const blob = await res.blob();
+              const file = new File([blob], activeSharePayload.filename, { type: "image/png" });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                  files: [file],
+                  text: activeSharePayload.text
+                });
+                closeShareModal();
+                return;
+              }
+            } catch (e) {
+              if (e && e.name === "AbortError") return;
             }
-          } catch (e) {}
-          // Fallback to download if clipboard image write is unsupported
-          const a = document.createElement("a");
-          a.href = activeSharePayload.dataUrl;
-          a.download = activeSharePayload.filename;
-          a.click();
-          showToast(state.lang === "en" ? "Product card image downloaded!" : "تم تحميل صورة كارت المنتج!");
+          }
+          // On Desktop (or if file share unavailable): copy card image silently + open WhatsApp directly with clean text & link
+          if (activeSharePayload.dataUrl && navigator.clipboard && window.ClipboardItem) {
+            try {
+              const res = await fetch(activeSharePayload.dataUrl);
+              const blob = await res.blob();
+              await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+            } catch (e) {}
+          }
+          window.open(`https://wa.me/?text=${encodeURIComponent(activeSharePayload.text)}`, "_blank", "noopener,noreferrer");
+          closeShareModal();
         });
       }
 
