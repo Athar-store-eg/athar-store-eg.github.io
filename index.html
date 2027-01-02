@@ -1322,6 +1322,151 @@
       ordersWebhookUrl: "https://script.google.com/macros/s/AKfycbzpJKrVCFfWEzcAmNUl7lNhmUcIVzQj5-1odvVQxhg2-AqMwrZZyd9GJ0WaJkqlnsh5Ew/exec"
     };
 
+    const SHEET_BOTTLE_MAP = {
+      10: "تيستر 10",
+      30: "زجاج 30 مل هيرمز",
+      50: "زجاج 50 ملي هيرمز",
+      100: "زجاج 100 مل هيرمز"
+    };
+
+    const SHEET_OIL_MAP = {
+      "p-01": "بكرات روج (جيفودان)",
+      "p-02": "سوفاج الكسير (اكوادور)",
+      "p-03": "خمرة قهوة (اكوادور)",
+      "p-04": "عود وود (جيفودان)",
+      "p-05": "ايربابورا (كور)",
+      "p-06": "توباكو فانيلا (مولهاوزن)",
+      "p-07": "كريد افينتوس (جيفودان)",
+      "p-08": "مضاوي (اكوادور)",
+      "p-09": "اكسنتو (داميش)",
+      "p-10": "ناكسوس (لوزي)",
+      "p-11": "سترونجر العادية  (بارف)",
+      "p-12": "سترونجر وذ يو اتنسلي  (لوتس)",
+      "p-13": "يارا (اكوادور)",
+      "p-14": "بينك شوجر (حامل المسك)",
+      "p-15": "كريزي لاف (apa)",
+      "p-16": "مارشيملو (ساجا)",
+      "p-17": "عود بوكيه (جيفودان)",
+      "p-18": "التراميل (اكوادور)",
+      "p-19": "فانيلا 28 (لوزي)",
+      "p-20": "خمرة  (اكوادور)",
+      "p-21": "دانهل ديزاير بلو  (فريزيا)",
+      "p-22": "جيمي شو (لوتس)",
+      "p-23": "الوسام (جيفودان)",
+      "p-24": "سوفاج (اكوادور)",
+      "p-25": "هير بربري  (شرفان)",
+      "p-26": "مون سباركل  (ساجا)",
+      "p-27": "ذا ون (اكوادور)",
+      "p-28": "اكوا دي جيو  (اكوادور)",
+      "p-29": "تراب الذهب  (امسا)",
+      "p-30": "بلاك ليكزس (برفيوم بلس)",
+      "p-31": "سلفر سنت  (اكوادور)",
+      "p-32": "ايروس (باركيم)",
+      "p-33": "لاكوست وايت (فريزيا)",
+      "p-34": "انفكتوس (اكوادور)",
+      "p-35": "ميد نايت (اكوادور)",
+      "p-36": "زارا جولد (بارف)",
+      "p-37": "فيري سكسي ناو  (فروما)",
+      "p-38": " بيانكو لاتيه (كور)",
+      "p-39": "انفكتوس فيكتوري الكسير (IPRA)",
+      "p-40": "فوياج (بيل)",
+      "p-41": "لاكوست استنشال (بيل)",
+      "p-42": "روز فانيلا (جيفودان)",
+      "p-43": "مون بلو (اكوادور)"
+    };
+
+    const SHEET_TASBEEH_CAT_MAP = {
+      wafai_ebony: "سبحة وافاي — أبانوس",
+      wafai_matte: "سبحة وافاي — مط",
+      bakr_ebony: "بكر أبانوس — عادي"
+    };
+
+    function buildStructuredOrderItems(cart, promoDiscount) {
+      const result = [];
+      let remainingDiscount = promoDiscount || 0;
+      const perfumeIndexes = [];
+      cart.forEach((item, idx) => {
+        if (item.category === "perfume") {
+          const m = String(item.key || "").match(/^(p-\d+)-(\d+)$/);
+          const pid = m ? m[1] : "";
+          const sz = m ? Number(m[2]) : 50;
+          result.push({
+            section: "عطور",
+            itemName: SHEET_BOTTLE_MAP[sz] || "زجاج 50 ملي هيرمز",
+            variant: SHEET_OIL_MAP[pid] || item.nameAr,
+            qty: Number(item.qty || 1),
+            lineTotal: Number(item.price || 0) * Number(item.qty || 1)
+          });
+          perfumeIndexes.push(result.length - 1);
+        } else {
+          const prod = TASBEEH_PRODUCTS.find(x => x.id === item.key);
+          let sheetItemName = item.nameAr;
+          let sheetVariant = item.variantAr || "متنوع / بدون لون محدد";
+          if (prod) {
+            if (prod.id === "ring-strass") {
+              sheetItemName = "استرس — -";
+              sheetVariant = "متنوع / بدون لون محدد";
+            } else if (prod.id === "ring-silicone") {
+              sheetItemName = "خاتم مضئ — جديد";
+              sheetVariant = "متنوع / بدون لون محدد";
+            } else if (SHEET_TASBEEH_CAT_MAP[prod.cat]) {
+              sheetItemName = SHEET_TASBEEH_CAT_MAP[prod.cat];
+              sheetVariant = prod.colorAr || "متنوع / بدون لون محدد";
+            }
+          }
+          result.push({
+            section: "سبح وخواتم",
+            itemName: sheetItemName,
+            variant: sheetVariant,
+            qty: Number(item.qty || 1),
+            lineTotal: Number(item.price || 0) * Number(item.qty || 1)
+          });
+        }
+      });
+      // Deduct 3rd-perfume promo discount from cheapest perfume lines so sum matches net subtotal
+      if (remainingDiscount > 0 && perfumeIndexes.length > 0) {
+        perfumeIndexes.sort((a, b) => (result[a].lineTotal / result[a].qty) - (result[b].lineTotal / result[b].qty));
+        for (const idx of perfumeIndexes) {
+          if (remainingDiscount <= 0) break;
+          const cut = Math.min(remainingDiscount, result[idx].lineTotal);
+          result[idx].lineTotal = Math.round((result[idx].lineTotal - cut) * 100) / 100;
+          remainingDiscount = Math.round((remainingDiscount - cut) * 100) / 100;
+        }
+      }
+      return result;
+    }
+
+    async function syncLiveStockFromSheet() {
+      if (!ATHAR_CONFIG.ordersWebhookUrl) return;
+      try {
+        const res = await fetch(`${ATHAR_CONFIG.ordersWebhookUrl}?action=stock`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.ok || !data.tasbeeh) return;
+        let changed = false;
+        TASBEEH_PRODUCTS.forEach(item => {
+          if (typeof data.tasbeeh[item.id] === "number" && data.tasbeeh[item.id] !== item.stock) {
+            item.stock = Math.max(0, Math.floor(data.tasbeeh[item.id]));
+            changed = true;
+          }
+        });
+        if (changed) {
+          state.cart = state.cart.filter(ci => {
+            if (ci.category !== "tasbeeh") return true;
+            const prod = TASBEEH_PRODUCTS.find(x => x.id === ci.key);
+            if (!prod) return true;
+            ci.maxStock = prod.stock;
+            if (prod.stock <= 0) return false;
+            if (ci.qty > prod.stock) ci.qty = prod.stock;
+            return true;
+          });
+          saveCart();
+          renderTasbeeh();
+          renderCart();
+        }
+      } catch (e) {}
+    }
+
     const state = {
       lang: "ar",
       activeTier: "all",
@@ -1623,11 +1768,11 @@
     }
 
     function getItemMaxStock(item) {
-      if (typeof item.maxStock === "number") return item.maxStock;
       if (item.category === "tasbeeh") {
         const prod = TASBEEH_PRODUCTS.find(x => x.id === item.key);
         if (prod && typeof prod.stock === "number") return prod.stock;
       }
+      if (typeof item.maxStock === "number") return item.maxStock;
       return null;
     }
 
@@ -2121,7 +2266,9 @@
             discount: totals.promoDiscount,
             shipping: totals.shipping,
             total: totals.grandTotal,
-            notes: `طريقة الدفع: ${payment}`
+            paymentMethod: payment,
+            notes: `طريقة الدفع: ${payment}`,
+            items: buildStructuredOrderItems(state.cart, totals.promoDiscount)
           };
           try {
             await fetch(ATHAR_CONFIG.ordersWebhookUrl, {
@@ -3523,6 +3670,7 @@ Review: ${comment}`
 
     // === INIT ===
     initPixels();
+    syncLiveStockFromSheet();
     bindEvents();
     bindUpgradeEvents();
     bindUxPolishEvents();
