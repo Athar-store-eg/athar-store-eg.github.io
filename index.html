@@ -684,13 +684,31 @@
       </div>
 
       <div id="cartFooter" class="hidden px-5 py-4 bg-white border-t border-sand-300 space-y-2.5">
+        <div id="promoCodeBox" class="space-y-1.5 pb-1 border-b border-sand-200/80">
+          <div class="flex gap-1.5">
+            <input id="promoCodeInput" type="text" autocomplete="off" placeholder="كود خصم أو كاش باك (مثال: ATHAR50)" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-sand-50 border border-sand-300 text-xs font-semibold uppercase placeholder:normal-case focus:outline-none focus:border-gold-500" />
+            <button id="applyPromoBtn" type="button" class="px-3.5 py-2 rounded-xl bg-ink-900 hover:bg-ink-800 text-sand-100 text-xs font-bold transition-colors shrink-0">تطبيق</button>
+          </div>
+          <div id="appliedPromoBadge" class="hidden items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">
+            <span id="appliedPromoText" class="truncate"></span>
+            <button id="removePromoBtn" type="button" class="text-emerald-700 hover:text-red-600 font-bold px-1 shrink-0" aria-label="Remove code">✕</button>
+          </div>
+          <div id="promoCodeMsg" class="hidden text-[11px] font-semibold"></div>
+        </div>
         <div class="flex justify-between text-xs text-ink-600">
           <span data-i18n="subtotalLabel">قيمة المنتجات</span>
           <span id="cartSubtotal" class="font-num font-bold text-ink-900">0 ج.م</span>
         </div>
         <div id="cartDiscountRow" class="hidden flex justify-between text-xs text-emerald-700 font-bold">
-          <span data-i18n="discountLabel">خصم عرض 50% على العطر الثالث</span>
+          <span id="cartDiscountLabel" data-i18n="discountLabel">خصم عرض 50% على العطر الثالث</span>
           <span id="cartDiscount" class="font-num">-0 ج.م</span>
+        </div>
+        <div id="cartCodeDiscountRow" class="hidden flex justify-between text-xs text-emerald-700 font-bold">
+          <span id="cartCodeDiscountLabel">كود الكاش باك</span>
+          <span id="cartCodeDiscount" class="font-num">-0 ج.م</span>
+        </div>
+        <div id="cartCashbackPreviewRow" class="hidden flex justify-between items-center text-[11px] text-amber-800 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 font-bold">
+          <span id="cartCashbackPreviewText"></span>
         </div>
         <div class="flex justify-between text-xs text-ink-600">
           <span><span data-i18n="shippingLabel">الشحن</span> (<span id="cartGovLabel">القاهرة</span>)</span>
@@ -728,6 +746,10 @@
 
       <div id="orderSyncStatus" class="rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
         تم تسجيل طلبك تلقائياً في نظام أثر وسنتواصل معك للتأكيد.
+      </div>
+      <div id="orderCashbackBanner" class="hidden rounded-2xl bg-emerald-50/95 border border-emerald-200 p-3 text-xs text-emerald-900 flex items-start gap-2">
+        <i data-lucide="gift" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+        <div id="orderCashbackText" class="leading-relaxed font-semibold"></div>
       </div>
       <div id="orderDepositBox" class="rounded-2xl bg-amber-50/90 border border-amber-200 p-3.5 space-y-2 text-xs text-ink-800">
         <div class="font-bold text-amber-900 flex items-center gap-1.5">
@@ -768,6 +790,44 @@
             تم
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Added-to-Cart Quick Action Modal -->
+  <div id="addedToCartModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-ink-900/55 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-sand-300 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-5 h-5"></i>
+          </div>
+          <h3 id="addedModalTitle" class="font-bold text-sm text-ink-900">تمت الإضافة إلى السلة بنجاح</h3>
+        </div>
+        <button id="closeAddedModalBtn" type="button" aria-label="Close" class="p-1.5 rounded-full hover:bg-sand-200 text-ink-600 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 p-3 rounded-2xl bg-sand-100 border border-sand-300">
+        <img id="addedItemImg" src="" alt="" class="w-14 h-14 rounded-xl object-cover border border-sand-300 shrink-0 bg-white" />
+        <div class="min-w-0 flex-1">
+          <div id="addedItemName" class="font-bold text-xs text-ink-900 truncate"></div>
+          <div id="addedItemVariant" class="text-[11px] text-ink-600 mt-0.5"></div>
+          <div id="addedItemPrice" class="font-num font-extrabold text-xs text-gold-600 mt-1"></div>
+        </div>
+      </div>
+
+      <div id="addedCartSummary" class="rounded-xl bg-amber-50/80 border border-amber-200/80 px-3.5 py-2 text-[11px] font-semibold text-ink-800 flex items-center justify-between gap-2"></div>
+
+      <div class="space-y-2 pt-0.5">
+        <button id="addedCheckoutBtn" type="button" class="w-full py-3.5 rounded-xl bg-ink-900 hover:bg-ink-800 text-sand-100 font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-gold-400"></i>
+          <span id="addedCheckoutBtnLabel">تأكيد وإتمام الطلب الآن</span>
+        </button>
+        <button id="addedContinueBtn" type="button" class="w-full py-3 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-ink-900 font-bold text-xs transition-colors">
+          الاستمرار في التصفح
+        </button>
       </div>
     </div>
   </div>
@@ -962,6 +1022,7 @@
         showLess: "عرض أقل (12 عطر)",
         showMore: n => `عرض كل العطور (${n} عطر)`,
         addToCart: "أضف للسلة",
+        buyNow: "اشتري الآن!",
         outOfStock: "نفد مؤقتاً",
         inStock: n => `متاح (${n})`,
         lowStock: n => `متبقي ${n} فقط`,
@@ -1127,6 +1188,7 @@
         showLess: "Show Less (12)",
         showMore: n => `Show All Perfumes (${n})`,
         addToCart: "Add to Cart",
+        buyNow: "Buy Now!",
         outOfStock: "Out of Stock",
         inStock: n => `In Stock (${n})`,
         lowStock: n => `Only ${n} left`,
@@ -1354,6 +1416,17 @@
       instapayNumber: "01125712259",
       walletNumber: "01109539588",
       depositAmount: 50
+    };
+
+    // === PROMO & CASHBACK CODES (No minimum order for cashback codes) ===
+    const ATHAR_PROMO_CODES = {
+      ATHAR50:  { type: "fixed",   value: 50,  isCashback: true,  labelAr: "كاش باك 50 ج.م (ATHAR50)",  labelEn: "50 EGP Cashback (ATHAR50)" },
+      ATHAR100: { type: "fixed",   value: 100, isCashback: true,  labelAr: "كاش باك 100 ج.م (ATHAR100)", labelEn: "100 EGP Cashback (ATHAR100)" },
+      BACK50:   { type: "fixed",   value: 50,  isCashback: true,  labelAr: "كاش باك 50 ج.م (BACK50)",   labelEn: "50 EGP Cashback (BACK50)" },
+      BACK100:  { type: "fixed",   value: 100, isCashback: true,  labelAr: "كاش باك 100 ج.م (BACK100)",  labelEn: "100 EGP Cashback (BACK100)" },
+      ATHAR5:   { type: "percent", value: 5,   isCashback: false, labelAr: "كود خصم 5% (ATHAR5)",       labelEn: "5% Promo Code (ATHAR5)" },
+      ATHAR10:  { type: "percent", value: 10,  isCashback: false, labelAr: "كود خصم 10% (ATHAR10)",     labelEn: "10% Promo Code (ATHAR10)" },
+      VIP10:    { type: "percent", value: 10,  isCashback: false, labelAr: "خصم عملاء VIP 10% (VIP10)", labelEn: "VIP 10% Off (VIP10)" }
     };
 
     const SHEET_BOTTLE_MAP = {
@@ -1705,12 +1778,18 @@
                 `).join("")}
               </div>
 
-              <div class="flex gap-1.5">
-                <button type="button" data-add-perfume="${p.id}" class="flex-1 py-2.5 rounded-xl bg-ink-900 hover:bg-ink-800 text-sand-100 text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
-                  <i data-lucide="plus" class="w-3.5 h-3.5 text-gold-400"></i>
-                  ${t("addToCart")}
-                </button>
-                <button type="button" data-open-perfume="${p.id}" class="px-3 py-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-ink-800 text-xs font-bold transition-colors shrink-0">
+              <div class="space-y-1.5">
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" data-add-perfume="${p.id}" class="py-2.5 px-2 rounded-xl bg-ink-900 hover:bg-ink-800 text-sand-100 text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-gold-400 shrink-0"></i>
+                    <span class="truncate">${t("addToCart")}</span>
+                  </button>
+                  <button type="button" data-buy-perfume="${p.id}" class="py-2.5 px-2 rounded-xl bg-gold-500/15 hover:bg-gold-500 text-ink-900 hover:text-white border border-gold-500/70 text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1">
+                    <i data-lucide="zap" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span class="truncate">${t("buyNow")}</span>
+                  </button>
+                </div>
+                <button type="button" data-open-perfume="${p.id}" class="w-full py-1.5 rounded-lg text-[11px] font-semibold text-ink-500 hover:text-gold-600 hover:bg-sand-100 transition-colors">
                   ${t("detailsBtn")}
                 </button>
               </div>
@@ -1761,12 +1840,18 @@
                 </div>
               </div>
 
-              <div class="flex items-center gap-2">
-                <button type="button" data-add-tasbeeh="${item.id}" ${(isOut || isMaxed) ? 'disabled' : ''} class="flex-1 py-2.5 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 ${(isOut || isMaxed) ? 'bg-sand-200 text-ink-500 cursor-not-allowed' : 'bg-ink-900 hover:bg-ink-800 text-sand-100'}">
-                  <i data-lucide="${isOut ? 'clock' : (isMaxed ? 'check' : 'shopping-bag')}" class="w-3.5 h-3.5 ${(isOut || isMaxed) ? 'text-ink-500' : 'text-gold-400'}"></i>
-                  ${isOut ? t("outOfStock") : (isMaxed ? t("maxInCartBtn")(item.stock) : t("addToCart"))}
-                </button>
-                <button type="button" data-open-tasbeeh="${item.id}" class="py-2.5 px-3 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300/80 text-ink-800 text-xs font-bold transition-colors shrink-0">
+              <div class="space-y-1.5">
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" data-add-tasbeeh="${item.id}" ${(isOut || isMaxed) ? 'disabled' : ''} class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1 ${(isOut || isMaxed) ? 'bg-sand-200 text-ink-500 cursor-not-allowed' : 'bg-ink-900 hover:bg-ink-800 text-sand-100'}">
+                    <i data-lucide="${isOut ? 'clock' : (isMaxed ? 'check' : 'shopping-bag')}" class="w-3.5 h-3.5 shrink-0 ${(isOut || isMaxed) ? 'text-ink-500' : 'text-gold-400'}"></i>
+                    <span class="truncate">${isOut ? t("outOfStock") : (isMaxed ? t("maxInCartBtn")(item.stock) : t("addToCart"))}</span>
+                  </button>
+                  <button type="button" data-buy-tasbeeh="${item.id}" ${isOut ? 'disabled' : ''} class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold transition-colors flex items-center justify-center gap-1 ${isOut ? 'bg-sand-100 text-ink-400 border border-sand-200 cursor-not-allowed' : 'bg-gold-500/15 hover:bg-gold-500 text-ink-900 hover:text-white border border-gold-500/70'}">
+                    <i data-lucide="zap" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span class="truncate">${t("buyNow")}</span>
+                  </button>
+                </div>
+                <button type="button" data-open-tasbeeh="${item.id}" class="w-full py-1.5 rounded-lg text-[11px] font-semibold text-ink-500 hover:text-gold-600 hover:bg-sand-100 transition-colors">
                   ${isEn ? 'Details' : 'التفاصيل'}
                 </button>
               </div>
@@ -1819,7 +1904,7 @@
       document.getElementById("shipFeeText").textContent = `${g.fee} ${cur}`;
     }
 
-    // === CART LOGIC & AUTOMATIC 50% OFF 3RD PERFUME ===
+    // === CART LOGIC: SMART BEST-OFFER (3RD PERFUME 50% OR TIERS 1000=5% / 2000=10%+FREE SHIP) + CASHBACK CODES ===
     function calculateTotals() {
       const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const perfumeUnitPrices = [];
@@ -1830,14 +1915,91 @@
       });
       perfumeUnitPrices.sort((a, b) => a - b);
       const discountedUnits = Math.floor(perfumeUnitPrices.length / 3);
-      let promoDiscount = 0;
-      for (let i = 0; i < discountedUnits; i++) promoDiscount += perfumeUnitPrices[i] * 0.5;
+      let perfumeBundleDiscount = 0;
+      for (let i = 0; i < discountedUnits; i++) perfumeBundleDiscount += perfumeUnitPrices[i] * 0.5;
 
+      // Value tier discount (for tasbeeh, mixed orders, or 1-2 perfumes)
+      let tierDiscount = 0;
+      let tierLevel = 0;
+      if (subtotal >= 2000) {
+        tierDiscount = Math.round(subtotal * 0.10);
+        tierLevel = 2000;
+      } else if (subtotal >= 1000) {
+        tierDiscount = Math.round(subtotal * 0.05);
+        tierLevel = 1000;
+      }
+
+      // Non-stacking smart rule: automatically pick whichever auto-offer saves the customer MORE
+      let autoDiscount = 0;
+      let autoOfferType = "none";
+      let autoOfferLabelAr = "";
+      let autoOfferLabelEn = "";
+      if (perfumeBundleDiscount > 0 && perfumeBundleDiscount >= tierDiscount) {
+        autoDiscount = perfumeBundleDiscount;
+        autoOfferType = "perfume3";
+        autoOfferLabelAr = "خصم عرض 50% على العطر الثالث";
+        autoOfferLabelEn = "50% Off 3rd Perfume";
+      } else if (tierDiscount > 0) {
+        autoDiscount = tierDiscount;
+        autoOfferType = tierLevel === 2000 ? "tier10" : "tier5";
+        autoOfferLabelAr = tierLevel === 2000 ? "خصم 10% (طلبات 2,000+ ج.م)" : "خصم 5% (طلبات 1,000+ ج.م)";
+        autoOfferLabelEn = tierLevel === 2000 ? "10% Off (2,000+ EGP Order)" : "5% Off (1,000+ EGP Order)";
+      }
+
+      // Applied Promo / Cashback code (NO minimum order!)
+      const codeKey = (state.appliedPromoCode || "").trim().toUpperCase();
+      const codeObj = codeKey ? ATHAR_PROMO_CODES[codeKey] : null;
+      let codeDiscount = 0;
+      let appliedCodeLabelAr = "";
+      let appliedCodeLabelEn = "";
+      if (codeObj && subtotal > 0) {
+        if (codeObj.isCashback) {
+          // Earned cashback credit applies freely on top of remaining subtotal (no min order)
+          const remainingAfterAuto = Math.max(0, subtotal - autoDiscount);
+          codeDiscount = Math.min(codeObj.value, remainingAfterAuto);
+          appliedCodeLabelAr = codeObj.labelAr;
+          appliedCodeLabelEn = codeObj.labelEn;
+        } else {
+          // Percentage promo code: compare against autoDiscount so percentage offers don't double-stack
+          const pctDisc = Math.round(subtotal * (codeObj.value / 100));
+          if (pctDisc > autoDiscount) {
+            autoDiscount = 0;
+            autoOfferType = "code";
+            autoOfferLabelAr = "";
+            autoOfferLabelEn = "";
+            codeDiscount = pctDisc;
+            appliedCodeLabelAr = codeObj.labelAr;
+            appliedCodeLabelEn = codeObj.labelEn;
+          }
+        }
+      }
+
+      const promoDiscount = autoDiscount + codeDiscount;
+      const freeShipping = state.cart.length > 0 && subtotal >= 2000;
       const govObj = getGovObj(state.selectedGovId);
-      const shipping = state.cart.length > 0 ? govObj.fee : 0;
+      const shipping = state.cart.length > 0 ? (freeShipping ? 0 : govObj.fee) : 0;
       const grandTotal = Math.max(0, subtotal - promoDiscount + shipping);
+      const earnedCashback = subtotal >= 2000 ? 100 : (subtotal >= 1000 ? 50 : 0);
 
-      return { subtotal, promoDiscount, perfumeCount: perfumeUnitPrices.length, discountedUnits, shipping, govObj, grandTotal };
+      return {
+        subtotal,
+        autoDiscount,
+        autoOfferType,
+        autoOfferLabelAr,
+        autoOfferLabelEn,
+        codeDiscount,
+        appliedCode: codeObj ? codeKey : "",
+        appliedCodeLabelAr,
+        appliedCodeLabelEn,
+        promoDiscount,
+        perfumeCount: perfumeUnitPrices.length,
+        discountedUnits,
+        freeShipping,
+        earnedCashback,
+        shipping,
+        govObj,
+        grandTotal
+      };
     }
 
     function getItemMaxStock(item) {
@@ -1849,13 +2011,34 @@
       return null;
     }
 
-    function addToCart(entry) {
+    function goToCheckoutNow() {
+      closeAddedToCartModal();
+      const detailModal = document.getElementById("perfumeDetailModal");
+      if (detailModal && !detailModal.classList.contains("hidden")) {
+        detailModal.classList.add("hidden");
+        detailModal.classList.remove("flex");
+      }
+      openCart();
+      setTimeout(() => {
+        const form = document.getElementById("checkoutForm");
+        if (form) form.scrollIntoView({ behavior: "smooth", block: "start" });
+        const nameInput = document.getElementById("custName");
+        if (nameInput && !nameInput.value.trim()) nameInput.focus({ preventScroll: true });
+      }, 240);
+    }
+
+    function addToCart(entry, opts = {}) {
+      const buyNow = Boolean(opts && opts.buyNow);
       const existing = state.cart.find(i => i.key === entry.key);
       const maxStock = getItemMaxStock(existing || entry);
       const name = state.lang === "en" ? entry.nameEn : entry.nameAr;
       if (maxStock !== null) {
         const nextQty = (existing ? existing.qty : 0) + 1;
         if (nextQty > maxStock) {
+          if (buyNow && existing && existing.qty > 0) {
+            goToCheckoutNow();
+            return;
+          }
           showToast(t("toastStockLimit")(name, maxStock));
           return;
         }
@@ -1870,8 +2053,47 @@
       renderCart();
       renderTasbeeh();
       trackEvent("AddToCart", { content_name: entry.nameEn, value: entry.price, currency: "EGP" });
-      const variant = state.lang === "en" ? entry.variantEn : entry.variantAr;
-      showToast(t("toastAdded")(name, variant));
+      if (buyNow) {
+        goToCheckoutNow();
+      } else {
+        openAddedToCartModal(entry);
+      }
+    }
+
+    function openAddedToCartModal(entry) {
+      const modal = document.getElementById("addedToCartModal");
+      if (!modal) return;
+      const isEn = state.lang === "en";
+      const cur = t("cur");
+      const totals = calculateTotals();
+      const totalCount = state.cart.reduce((s, i) => s + i.qty, 0);
+
+      document.getElementById("addedModalTitle").textContent = isEn ? "Added to Your Cart" : "تمت الإضافة إلى السلة بنجاح";
+      const imgEl = document.getElementById("addedItemImg");
+      imgEl.src = entry.image || "";
+      imgEl.alt = isEn ? entry.nameEn : entry.nameAr;
+      document.getElementById("addedItemName").textContent = isEn ? entry.nameEn : entry.nameAr;
+      document.getElementById("addedItemVariant").textContent = isEn ? entry.variantEn : entry.variantAr;
+      document.getElementById("addedItemPrice").textContent = `${entry.price} ${cur}`;
+
+      const netSub = Math.max(0, totals.subtotal - totals.promoDiscount);
+      document.getElementById("addedCartSummary").innerHTML = isEn
+        ? `<span>In cart: <strong>${totalCount}</strong> item(s)</span><span class="font-num font-extrabold text-gold-600">${netSub} ${cur}</span>`
+        : `<span>في السلة الآن: <strong>${totalCount}</strong> منتج</span><span class="font-num font-extrabold text-gold-600">${netSub} ${cur}</span>`;
+
+      document.getElementById("addedCheckoutBtnLabel").textContent = isEn ? "Proceed to Checkout Now" : "تأكيد وإتمام الطلب الآن";
+      document.getElementById("addedContinueBtn").textContent = isEn ? "Continue Shopping" : "الاستمرار في التصفح";
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAddedToCartModal() {
+      const modal = document.getElementById("addedToCartModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
     }
 
     let pendingRemoveKey = null;
@@ -1941,32 +2163,60 @@
       const promoFill = document.getElementById("cartPromoProgressFill");
       const addMoreBtn = document.getElementById("cartAddMorePerfumeBtn");
       const totals = calculateTotals();
-      const mod = totals.perfumeCount % 3;
+      const step1El = document.getElementById("cartStep1Label");
+      const step2El = document.getElementById("cartStep2Label");
+      const step3El = document.getElementById("cartStep3Label");
 
-      if (totals.perfumeCount === 0) {
-        promoText.textContent = isEn
-          ? "Add 2 perfumes & get 50% OFF the 3rd automatically!"
-          : "أضف عطرين واحصل على خصم 50% تلقائياً على العطر الثالث!";
-        if (promoFill) { promoFill.style.width = "0%"; promoFill.className = "h-full bg-gold-500 rounded-full transition-all duration-300"; }
-        if (addMoreBtn) addMoreBtn.classList.remove("hidden");
-      } else if (mod !== 0) {
-        const needed = 3 - mod;
-        const pct = mod === 1 ? "34%" : "68%";
-        promoText.textContent = isEn
-          ? (totals.discountedUnits > 0
-              ? `50% OFF active (-${totals.promoDiscount} ${cur})! Add ${needed} more perfume(s) for another 50% off.`
-              : (needed === 1 ? "Almost there! Add 1 more perfume to get 50% OFF immediately!" : "Great start! Add 2 more perfumes to unlock 50% OFF the 3rd!"))
-          : (totals.discountedUnits > 0
-              ? `تم تفعيل خصم 50% (-${totals.promoDiscount} ${cur})! أضف ${needed === 1 ? 'عطراً واحداً' : 'عطرين'} لخصم إضافي.`
-              : (needed === 1 ? "قربت جداً! أضف عطر واحد بس وخذ خصم 50% عليه فوراً!" : "بداية ممتازة! أضف عطرين كمان لتفعيل خصم 50% على العطر الثالث!"));
-        if (promoFill) { promoFill.style.width = pct; promoFill.className = "h-full bg-gold-500 rounded-full transition-all duration-300"; }
-        if (addMoreBtn) addMoreBtn.classList.remove("hidden");
+      // Smart progress bar: shows Perfume 3rd 50% when shopping 1-2 perfumes under 1000, OR Value Tiers (1000=5% / 2000=10%+Free Ship) for tasbeeh & high-value carts
+      const showValueTierMode = state.cart.length > 0 && (totals.perfumeCount === 0 || totals.subtotal >= 1000 || totals.perfumeCount >= 3);
+
+      if (!showValueTierMode) {
+        if (step1El) step1El.textContent = isEn ? "1 Perfume" : "1 عطر";
+        if (step2El) step2El.textContent = isEn ? "2 Perfumes" : "2 عطر";
+        if (step3El) step3El.textContent = isEn ? "3 • 50% OFF" : "3 • خصم 50%";
+        const mod = totals.perfumeCount % 3;
+        if (totals.perfumeCount === 0) {
+          promoText.textContent = isEn
+            ? "50% OFF 3rd perfume • OR 5% off at 1,000 EGP • 10% + Free Ship at 2,000 EGP!"
+            : "خصم 50% على العطر التالت • أو خصم 5% عند 1000 ج.م • و10% + شحن مجاني عند 2000 ج.م!";
+          if (promoFill) { promoFill.style.width = "0%"; promoFill.className = "h-full bg-gold-500 rounded-full transition-all duration-300"; }
+          if (addMoreBtn) addMoreBtn.classList.remove("hidden");
+        } else {
+          const needed = 3 - mod;
+          const pct = mod === 1 ? "34%" : "68%";
+          const to1000 = Math.max(0, 1000 - totals.subtotal);
+          promoText.textContent = isEn
+            ? (needed === 1 ? `Add 1 more perfume for 50% OFF — or ${to1000} ${cur} more for 5% OFF + 50 ${cur} cashback!` : `Add 2 perfumes for 50% OFF — or ${to1000} ${cur} more for 5% OFF + 50 ${cur} cashback!`)
+            : (needed === 1 ? `أضف عطر واحد لخصم 50% عليه — أو باقي ${to1000} ${cur} على خصم 5% + كاش باك 50 ج.م!` : `أضف عطرين لخصم 50% على التالت — أو باقي ${to1000} ${cur} على خصم 5% + كاش باك 50 ج.م!`);
+          if (promoFill) { promoFill.style.width = pct; promoFill.className = "h-full bg-gold-500 rounded-full transition-all duration-300"; }
+          if (addMoreBtn) addMoreBtn.classList.remove("hidden");
+        }
       } else {
-        promoText.textContent = isEn
-          ? `Unlocked! 50% OFF the 3rd perfume applied (-${totals.promoDiscount} ${cur})`
-          : `مبروك! تم تفعيل خصم 50% على العطر الثالث — وفّرت ${totals.promoDiscount} ${cur}`;
-        if (promoFill) { promoFill.style.width = "100%"; promoFill.className = "h-full bg-emerald-500 rounded-full transition-all duration-300"; }
-        if (addMoreBtn) addMoreBtn.classList.add("hidden");
+        if (step1El) step1El.textContent = isEn ? "0 EGP" : "0 ج.م";
+        if (step2El) step2El.textContent = isEn ? "1,000 • 5% + 50 CB" : "1,000 • 5% + كاش باك";
+        if (step3El) step3El.textContent = isEn ? "2,000 • 10% + Free Ship" : "2,000 • 10% + شحن مجاني";
+        const pct = Math.min(100, Math.round((totals.subtotal / 2000) * 100));
+        if (totals.subtotal >= 2000) {
+          promoText.textContent = isEn
+            ? `Unlocked! Best offer applied (-${totals.autoDiscount} ${cur}) + FREE Shipping + 100 ${cur} Cashback!`
+            : `مبروك! تم تفعيل أفضل خصم (-${totals.autoDiscount} ${cur}) + شحن مجاني + كاش باك 100 ج.م!`;
+          if (promoFill) { promoFill.style.width = "100%"; promoFill.className = "h-full bg-emerald-500 rounded-full transition-all duration-300"; }
+          if (addMoreBtn) addMoreBtn.classList.add("hidden");
+        } else if (totals.subtotal >= 1000) {
+          const to2000 = 2000 - totals.subtotal;
+          promoText.textContent = isEn
+            ? `${totals.autoOfferLabelEn} active (-${totals.autoDiscount} ${cur})! Add ${to2000} ${cur} for 10% OFF + Free Shipping!`
+            : `تم تفعيل ${totals.autoOfferLabelAr} (-${totals.autoDiscount} ${cur})! باقي ${to2000} ${cur} على خصم 10% + شحن مجاني!`;
+          if (promoFill) { promoFill.style.width = `${pct}%`; promoFill.className = "h-full bg-emerald-500 rounded-full transition-all duration-300"; }
+          if (addMoreBtn) addMoreBtn.classList.remove("hidden");
+        } else {
+          const to1000 = 1000 - totals.subtotal;
+          promoText.textContent = isEn
+            ? `Add ${to1000} ${cur} more to unlock 5% OFF + 50 ${cur} Cashback for your next order!`
+            : `باقي ${to1000} ${cur} بس وتحصل على خصم 5% + كاش باك 50 ج.م لطلبك الجاي!`;
+          if (promoFill) { promoFill.style.width = `${pct}%`; promoFill.className = "h-full bg-gold-500 rounded-full transition-all duration-300"; }
+          if (addMoreBtn) addMoreBtn.classList.remove("hidden");
+        }
       }
 
       if (state.cart.length === 0) {
@@ -2009,16 +2259,70 @@
       `;
       }).join("");
 
+      // Promo / Cashback input localization & badge
+      const promoInput = document.getElementById("promoCodeInput");
+      const applyPromoBtn = document.getElementById("applyPromoBtn");
+      const appliedBadge = document.getElementById("appliedPromoBadge");
+      const appliedText = document.getElementById("appliedPromoText");
+      if (promoInput) promoInput.placeholder = isEn ? "Promo or cashback code (e.g. ATHAR50)" : "كود خصم أو كاش باك (مثال: ATHAR50)";
+      if (applyPromoBtn) applyPromoBtn.textContent = isEn ? "Apply" : "تطبيق";
+      if (appliedBadge && appliedText) {
+        if (totals.appliedCode) {
+          appliedBadge.classList.remove("hidden");
+          appliedBadge.classList.add("flex");
+          appliedText.textContent = isEn
+            ? `Active: ${totals.appliedCodeLabelEn}`
+            : `مفعّل: ${totals.appliedCodeLabelAr}`;
+        } else {
+          appliedBadge.classList.add("hidden");
+          appliedBadge.classList.remove("flex");
+        }
+      }
+
       document.getElementById("cartSubtotal").textContent = `${totals.subtotal} ${cur}`;
+
       const discRow = document.getElementById("cartDiscountRow");
-      if (totals.promoDiscount > 0) {
+      const discLabel = document.getElementById("cartDiscountLabel");
+      if (totals.autoDiscount > 0) {
         discRow.classList.remove("hidden");
-        document.getElementById("cartDiscount").textContent = `-${totals.promoDiscount} ${cur}`;
+        if (discLabel) discLabel.textContent = isEn ? totals.autoOfferLabelEn : totals.autoOfferLabelAr;
+        document.getElementById("cartDiscount").textContent = `-${totals.autoDiscount} ${cur}`;
       } else {
         discRow.classList.add("hidden");
       }
+
+      const codeDiscRow = document.getElementById("cartCodeDiscountRow");
+      const codeDiscLabel = document.getElementById("cartCodeDiscountLabel");
+      if (codeDiscRow && totals.codeDiscount > 0) {
+        codeDiscRow.classList.remove("hidden");
+        if (codeDiscLabel) codeDiscLabel.textContent = isEn ? totals.appliedCodeLabelEn : totals.appliedCodeLabelAr;
+        document.getElementById("cartCodeDiscount").textContent = `-${totals.codeDiscount} ${cur}`;
+      } else if (codeDiscRow) {
+        codeDiscRow.classList.add("hidden");
+      }
+
+      const cbPreviewRow = document.getElementById("cartCashbackPreviewRow");
+      const cbPreviewText = document.getElementById("cartCashbackPreviewText");
+      if (cbPreviewRow && cbPreviewText) {
+        if (totals.earnedCashback > 0) {
+          cbPreviewRow.classList.remove("hidden");
+          cbPreviewText.textContent = isEn
+            ? `🎁 You'll earn ${totals.earnedCashback} ${cur} Cashback code for your next order (no minimum)!`
+            : `🎁 هتكسب كاش باك ${totals.earnedCashback} ${cur} كود خصم لطلبك الجاي (بدون حد أدنى)!`;
+        } else {
+          cbPreviewRow.classList.add("hidden");
+        }
+      }
+
       document.getElementById("cartGovLabel").textContent = isEn ? totals.govObj.en : totals.govObj.ar;
-      document.getElementById("cartShipping").textContent = `${totals.shipping} ${cur}`;
+      const shipEl = document.getElementById("cartShipping");
+      if (totals.freeShipping) {
+        shipEl.textContent = isEn ? "FREE (2,000+ EGP)" : "مجاني (عرض +2000 ج.م)";
+        shipEl.className = "font-num font-extrabold text-emerald-700";
+      } else {
+        shipEl.textContent = `${totals.shipping} ${cur}`;
+        shipEl.className = "font-num font-bold text-ink-900";
+      }
       document.getElementById("cartGrandTotal").textContent = `${totals.grandTotal} ${cur}`;
       if (window.lucide) lucide.createIcons();
     }
@@ -2195,9 +2499,11 @@
           renderPerfumes();
           return;
         }
-        const addBtn = e.target.closest("[data-add-perfume]");
+        const addBtn = e.target.closest("[data-add-perfume], [data-buy-perfume]");
         if (addBtn) {
-          const p = PERFUMES.find(x => x.id === addBtn.dataset.addPerfume);
+          const isBuyNow = addBtn.hasAttribute("data-buy-perfume");
+          const pid = isBuyNow ? addBtn.dataset.buyPerfume : addBtn.dataset.addPerfume;
+          const p = PERFUMES.find(x => x.id === pid);
           if (!p) return;
           const sz = state.selectedSizes[p.id] || state.defaultSize;
           addToCart({
@@ -2209,7 +2515,7 @@
             variantEn: `${sz} ML`,
             price: p.prices[sz],
             image: BOTTLE_IMAGES[sz]
-          });
+          }, { buyNow: isBuyNow });
         }
       });
 
@@ -2224,9 +2530,11 @@
           openTasbeehDetail(openBtn.dataset.openTasbeeh);
           return;
         }
-        const addBtn = e.target.closest("[data-add-tasbeeh]");
+        const addBtn = e.target.closest("[data-add-tasbeeh], [data-buy-tasbeeh]");
         if (!addBtn || addBtn.disabled) return;
-        const item = TASBEEH_PRODUCTS.find(x => x.id === addBtn.dataset.addTasbeeh);
+        const isBuyNow = addBtn.hasAttribute("data-buy-tasbeeh");
+        const tid = isBuyNow ? addBtn.dataset.buyTasbeeh : addBtn.dataset.addTasbeeh;
+        const item = TASBEEH_PRODUCTS.find(x => x.id === tid);
         if (!item || item.stock === 0) return;
         addToCart({
           key: item.id,
@@ -2238,7 +2546,7 @@
           price: item.price,
           maxStock: item.stock,
           image: item.image
-        });
+        }, { buyNow: isBuyNow });
       });
 
       document.getElementById("cartItemsList").addEventListener("click", e => {
@@ -2298,9 +2606,11 @@
           `Items:`,
           ...state.cart.map(i => `• ${i.nameEn} (${i.variantEn}) × ${i.qty} = ${i.price * i.qty} ${cur}`),
           `Subtotal: ${totals.subtotal} ${cur}`,
-          ...(totals.promoDiscount > 0 ? [`50% Off 3rd Perfume: -${totals.promoDiscount} ${cur}`] : []),
-          `Shipping (${totals.govObj.etaEn}): ${totals.shipping} ${cur}`,
-          `Grand Total: ${totals.grandTotal} ${cur}`
+          ...(totals.autoDiscount > 0 ? [`${totals.autoOfferLabelEn}: -${totals.autoDiscount} ${cur}`] : []),
+          ...(totals.codeDiscount > 0 ? [`${totals.appliedCodeLabelEn}: -${totals.codeDiscount} ${cur}`] : []),
+          `Shipping (${totals.govObj.etaEn}): ${totals.freeShipping ? "FREE" : `${totals.shipping} ${cur}`}`,
+          `Grand Total: ${totals.grandTotal} ${cur}`,
+          ...(totals.earnedCashback > 0 ? [`Earned Cashback (Next Order): ${totals.earnedCashback} ${cur} (No min order)`] : [])
         ] : [
           `طلب جديد — متجر أثر (ATHAR)`,
           `رقم الطلب: ${ref}`,
@@ -2312,9 +2622,11 @@
           `المنتجات:`,
           ...state.cart.map(i => `• ${i.nameAr} (${i.variantAr}) × ${i.qty} = ${i.price * i.qty} ${cur}`),
           `قيمة المنتجات: ${totals.subtotal} ${cur}`,
-          ...(totals.promoDiscount > 0 ? [`خصم عرض 50% على العطر الثالث: -${totals.promoDiscount} ${cur}`] : []),
-          `الشحن (${totals.govObj.etaAr}): ${totals.shipping} ${cur}`,
-          `الإجمالي النهائي: ${totals.grandTotal} ${cur}`
+          ...(totals.autoDiscount > 0 ? [`${totals.autoOfferLabelAr}: -${totals.autoDiscount} ${cur}`] : []),
+          ...(totals.codeDiscount > 0 ? [`${totals.appliedCodeLabelAr}: -${totals.codeDiscount} ${cur}`] : []),
+          `الشحن (${totals.govObj.etaAr}): ${totals.freeShipping ? "مجاني" : `${totals.shipping} ${cur}`}`,
+          `الإجمالي النهائي: ${totals.grandTotal} ${cur}`,
+          ...(totals.earnedCashback > 0 ? [`كاش باك مؤهل للطلب القادم: ${totals.earnedCashback} ${cur} (بدون حد أدنى)`] : [])
         ];
 
         const submitBtn = document.getElementById("submitOrderBtn");
@@ -2341,7 +2653,13 @@
             total: totals.grandTotal,
             paymentMethod: payment,
             source: ACTIVE_ORDER_SOURCE || "الموقع",
-            notes: `طريقة الدفع: ${payment}`,
+            notes: [
+              `طريقة الدفع: ${payment}`,
+              totals.autoDiscount > 0 ? `العرض: ${totals.autoOfferLabelAr} (-${totals.autoDiscount} ج.م)` : "",
+              totals.appliedCode ? `كود: ${totals.appliedCode} (-${totals.codeDiscount} ج.م)` : "",
+              totals.freeShipping ? "شحن مجاني (+2000 ج.م)" : "",
+              totals.earnedCashback > 0 ? `كاش باك للطلب القادم: ${totals.earnedCashback} ج.م` : ""
+            ].filter(Boolean).join(" | "),
             items: buildStructuredOrderItems(state.cart, totals.promoDiscount)
           };
           try {
@@ -2376,6 +2694,18 @@
           }
         }
 
+        const cbBanner = document.getElementById("orderCashbackBanner");
+        const cbText = document.getElementById("orderCashbackText");
+        if (cbBanner && cbText) {
+          if (totals.earnedCashback > 0) {
+            cbBanner.classList.remove("hidden");
+            cbText.textContent = isEn
+              ? `Congrats! You earned ${totals.earnedCashback} ${cur} Cashback for your next order — we'll send your code on WhatsApp once delivered (usable on any order with no minimum!).`
+              : `مبروك! كسبت كاش باك ${totals.earnedCashback} ${cur} لطلبك الجاي — هنبعتلك كود الكاش باك على واتساب فور استلام الأوردر (يُستخدم على أي طلب بدون حد أدنى!).`;
+          } else {
+            cbBanner.classList.add("hidden");
+          }
+        }
         document.getElementById("orderRefCode").textContent = ref;
         const orderText = lines.join("\n");
         document.getElementById("orderSummaryText").textContent = orderText;
@@ -2410,8 +2740,63 @@
         modal.classList.remove("flex");
       }
       document.getElementById("closeOrderModalBtn").addEventListener("click", closeOrderModal);
+      document.getElementById("closeAddedModalBtn").addEventListener("click", closeAddedToCartModal);
+      document.getElementById("addedContinueBtn").addEventListener("click", closeAddedToCartModal);
+      document.getElementById("addedToCartModal").addEventListener("click", e => {
+        if (e.target.id === "addedToCartModal") closeAddedToCartModal();
+      });
+      document.getElementById("addedCheckoutBtn").addEventListener("click", goToCheckoutNow);
+      function applyPromoCodeFromInput() {
+        const input = document.getElementById("promoCodeInput");
+        const msg = document.getElementById("promoCodeMsg");
+        if (!input || !msg) return;
+        const isEn = state.lang === "en";
+        const raw = input.value.trim().toUpperCase();
+        if (!raw) {
+          msg.className = "text-[11px] font-semibold text-amber-700";
+          msg.textContent = isEn ? "Please enter a promo or cashback code." : "من فضلك اكتب كود الخصم أو الكاش باك أولاً.";
+          msg.classList.remove("hidden");
+          return;
+        }
+        const found = ATHAR_PROMO_CODES[raw];
+        if (!found) {
+          msg.className = "text-[11px] font-semibold text-red-600";
+          msg.textContent = isEn ? "Invalid code. Please check and try again." : "الكود غير صحيح، تأكد من الحروف وجرب تاني.";
+          msg.classList.remove("hidden");
+          return;
+        }
+        state.appliedPromoCode = raw;
+        input.value = "";
+        const totals = calculateTotals();
+        if (!found.isCashback && totals.codeDiscount === 0 && totals.autoDiscount > 0) {
+          msg.className = "text-[11px] font-semibold text-amber-700";
+          msg.textContent = isEn
+            ? "Your cart already has a bigger automatic discount applied!"
+            : "سلتك مفعّل عليها بالفعل عرض تلقائي بخصم أكبر من الكود!";
+          msg.classList.remove("hidden");
+        } else {
+          msg.className = "text-[11px] font-semibold text-emerald-700";
+          msg.textContent = isEn ? `Applied: ${found.labelEn}` : `تم تطبيق: ${found.labelAr}`;
+          msg.classList.remove("hidden");
+        }
+        renderCart();
+      }
+      document.getElementById("applyPromoBtn").addEventListener("click", applyPromoCodeFromInput);
+      document.getElementById("promoCodeInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); applyPromoCodeFromInput(); }
+      });
+      document.getElementById("removePromoBtn").addEventListener("click", () => {
+        state.appliedPromoCode = "";
+        const msg = document.getElementById("promoCodeMsg");
+        if (msg) msg.classList.add("hidden");
+        renderCart();
+      });
+
       document.getElementById("doneOrderBtn").addEventListener("click", () => {
         state.cart = [];
+        state.appliedPromoCode = "";
+        const msg = document.getElementById("promoCodeMsg");
+        if (msg) msg.classList.add("hidden");
         saveCart();
         renderCart();
         renderTasbeeh();
@@ -2985,11 +3370,14 @@
                         <div class="font-num font-extrabold text-sm text-gold-600 mt-1">${price} ${cur} <span class="text-[10px] text-ink-500 font-normal">(${sz}${isEn ? "ml" : "مل"})</span></div>
                       </div>
                     </div>
-                    <div class="flex gap-2">
-                      <button type="button" data-quiz-add="${p.id}" class="flex-1 py-2 rounded-xl bg-ink-900 hover:bg-ink-800 text-sand-100 text-xs font-bold transition-colors">
+                    <div class="flex gap-1.5">
+                      <button type="button" data-quiz-add="${p.id}" class="flex-1 py-2 rounded-xl bg-ink-900 hover:bg-ink-800 text-sand-100 text-[11px] font-bold transition-colors">
                         ${t("addToCart")}
                       </button>
-                      <button type="button" data-quiz-jump="${p.id}" class="px-3 py-2 rounded-xl bg-white border border-sand-300 hover:border-gold-500 text-ink-700 text-xs font-bold transition-colors">
+                      <button type="button" data-quiz-buy="${p.id}" class="flex-1 py-2 rounded-xl bg-gold-500/15 hover:bg-gold-500 text-ink-900 hover:text-white border border-gold-500/70 text-[11px] font-bold transition-colors">
+                        ${t("buyNow")}
+                      </button>
+                      <button type="button" data-quiz-jump="${p.id}" class="px-2.5 py-2 rounded-xl bg-white border border-sand-300 hover:border-gold-500 text-ink-700 text-[11px] font-bold transition-colors">
                         ${isEn ? "View" : "عرض"}
                       </button>
                     </div>
@@ -3128,9 +3516,11 @@
             renderQuiz();
             return;
           }
-          const addBtn = e.target.closest("[data-quiz-add]");
+          const addBtn = e.target.closest("[data-quiz-add], [data-quiz-buy]");
           if (addBtn) {
-            const p = PERFUMES.find(x => x.id === addBtn.dataset.quizAdd);
+            const isBuyNow = addBtn.hasAttribute("data-quiz-buy");
+            const pid = isBuyNow ? addBtn.dataset.quizBuy : addBtn.dataset.quizAdd;
+            const p = PERFUMES.find(x => x.id === pid);
             if (!p) return;
             const sz = state.selectedSizes[p.id] || state.defaultSize;
             addToCart({
@@ -3142,7 +3532,7 @@
               variantEn: `${sz} ML`,
               price: p.prices[sz],
               image: BOTTLE_IMAGES[sz]
-            });
+            }, { buyNow: isBuyNow });
             return;
           }
           const jumpBtn = e.target.closest("[data-quiz-jump]");
@@ -3297,18 +3687,26 @@ Review: ${comment}`
               }
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-2 pt-1">
-              <button type="button" id="detailAddCartBtn" class="flex-1 py-3 rounded-xl bg-ink-900 hover:bg-ink-800 text-sand-100 text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
-                <i data-lucide="shopping-bag" class="w-4 h-4 text-gold-400"></i>
-                ${t("addToCart")}
-              </button>
-              <a href="https://wa.me/${ATHAR_CONFIG.whatsappNumber}?text=${encodeURIComponent(waInquiry)}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
-                <svg viewBox="0 0 32 32" fill="currentColor" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.523.72 4.88 1.964 6.876L3.25 29l6.3-1.652A12.93 12.93 0 0 0 16.004 29C23.176 29 29 23.176 29 16.004 29 8.832 23.176 3 16.004 3zm0 23.62c-2.06 0-3.982-.604-5.6-1.644l-.402-.254-3.738.98.998-3.644-.262-.416a10.556 10.556 0 0 1-1.616-5.638c0-5.856 4.764-10.62 10.62-10.62 5.856 0 10.62 4.764 10.62 10.62 0 5.856-4.764 10.62-10.62 10.62zm5.826-7.954c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.52-.536-.716-.546h-.61c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.46.208 2.01.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.386.186-1.518-.08-.132-.292-.212-.612-.372z"/></svg>
-                <span>${isEn ? "Ask on WhatsApp" : "اسأل على واتساب"}</span>
-              </a>
-              <button type="button" id="detailShareBtn" aria-label="Share" class="py-3 px-3.5 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-ink-800 text-xs font-bold flex items-center justify-center gap-1">
-                <i data-lucide="share-2" class="w-4 h-4"></i>
-              </button>
+            <div class="space-y-2 pt-1">
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="detailAddCartBtn" class="py-3 px-3 rounded-xl bg-ink-900 hover:bg-ink-800 text-sand-100 text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-xs">
+                  <i data-lucide="shopping-bag" class="w-4 h-4 text-gold-400"></i>
+                  ${t("addToCart")}
+                </button>
+                <button type="button" id="detailBuyNowBtn" class="py-3 px-3 rounded-xl bg-gold-500/15 hover:bg-gold-500 text-ink-900 hover:text-white border border-gold-500/75 text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-xs">
+                  <i data-lucide="zap" class="w-4 h-4"></i>
+                  ${t("buyNow")}
+                </button>
+              </div>
+              <div class="flex gap-2">
+                <a href="https://wa.me/${ATHAR_CONFIG.whatsappNumber}?text=${encodeURIComponent(waInquiry)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+                  <svg viewBox="0 0 32 32" fill="currentColor" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.523.72 4.88 1.964 6.876L3.25 29l6.3-1.652A12.93 12.93 0 0 0 16.004 29C23.176 29 29 23.176 29 16.004 29 8.832 23.176 3 16.004 3zm0 23.62c-2.06 0-3.982-.604-5.6-1.644l-.402-.254-3.738.98.998-3.644-.262-.416a10.556 10.556 0 0 1-1.616-5.638c0-5.856 4.764-10.62 10.62-10.62 5.856 0 10.62 4.764 10.62 10.62 0 5.856-4.764 10.62-10.62 10.62zm5.826-7.954c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.52-.536-.716-.546h-.61c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.46.208 2.01.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.386.186-1.518-.08-.132-.292-.212-.612-.372z"/></svg>
+                  <span>${isEn ? "Ask on WhatsApp" : "اسأل على واتساب"}</span>
+                </a>
+                <button type="button" id="detailShareBtn" aria-label="Share" class="py-2.5 px-3.5 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-ink-800 text-xs font-bold flex items-center justify-center gap-1">
+                  <i data-lucide="share-2" class="w-4 h-4"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -3485,18 +3883,26 @@ Review: ${comment}`
               <span class="text-[11px] font-semibold text-ink-500">${isEn ? "Cash on delivery • Egypt" : "الدفع عند الاستلام • لكل مصر"}</span>
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-2 pt-1">
-              <button type="button" id="detailAddTasbeehBtn" ${(isOut || isMaxed) ? 'disabled' : ''} class="flex-1 py-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 ${(isOut || isMaxed) ? 'bg-sand-200 text-ink-500 cursor-not-allowed' : 'bg-ink-900 hover:bg-ink-800 text-sand-100'}">
-                <i data-lucide="${isOut ? 'clock' : (isMaxed ? 'check' : 'shopping-bag')}" class="w-4 h-4 ${(isOut || isMaxed) ? 'text-ink-500' : 'text-gold-400'}"></i>
-                ${isOut ? t("outOfStock") : (isMaxed ? t("maxInCartBtn")(item.stock) : t("addToCart"))}
-              </button>
-              <a href="https://wa.me/${ATHAR_CONFIG.whatsappNumber}?text=${encodeURIComponent(waInquiry)}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
-                <svg viewBox="0 0 32 32" fill="currentColor" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.523.72 4.88 1.964 6.876L3.25 29l6.3-1.652A12.93 12.93 0 0 0 16.004 29C23.176 29 29 23.176 29 16.004 29 8.832 23.176 3 16.004 3zm0 23.62c-2.06 0-3.982-.604-5.6-1.644l-.402-.254-3.738.98.998-3.644-.262-.416a10.556 10.556 0 0 1-1.616-5.638c0-5.856 4.764-10.62 10.62-10.62 5.856 0 10.62 4.764 10.62 10.62 0 5.856-4.764 10.62-10.62 10.62zm5.826-7.954c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.52-.536-.716-.546h-.61c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.46.208 2.01.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.386.186-1.518-.08-.132-.292-.212-.612-.372z"/></svg>
-                <span>${isEn ? "Ask on WhatsApp" : "اسأل على واتساب"}</span>
-              </a>
-              <button type="button" id="detailShareTasbeehBtn" aria-label="Share" class="py-3 px-3.5 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-ink-800 text-xs font-bold flex items-center justify-center gap-1">
-                <i data-lucide="share-2" class="w-4 h-4"></i>
-              </button>
+            <div class="space-y-2 pt-1">
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="detailAddTasbeehBtn" ${(isOut || isMaxed) ? 'disabled' : ''} class="py-3 px-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-xs ${(isOut || isMaxed) ? 'bg-sand-200 text-ink-500 cursor-not-allowed' : 'bg-ink-900 hover:bg-ink-800 text-sand-100'}">
+                  <i data-lucide="${isOut ? 'clock' : (isMaxed ? 'check' : 'shopping-bag')}" class="w-4 h-4 ${(isOut || isMaxed) ? 'text-ink-500' : 'text-gold-400'}"></i>
+                  ${isOut ? t("outOfStock") : (isMaxed ? t("maxInCartBtn")(item.stock) : t("addToCart"))}
+                </button>
+                <button type="button" id="detailBuyTasbeehBtn" ${isOut ? 'disabled' : ''} class="py-3 px-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-xs ${isOut ? 'bg-sand-100 text-ink-400 border border-sand-200 cursor-not-allowed' : 'bg-gold-500/15 hover:bg-gold-500 text-ink-900 hover:text-white border border-gold-500/75'}">
+                  <i data-lucide="zap" class="w-4 h-4"></i>
+                  ${t("buyNow")}
+                </button>
+              </div>
+              <div class="flex gap-2">
+                <a href="https://wa.me/${ATHAR_CONFIG.whatsappNumber}?text=${encodeURIComponent(waInquiry)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+                  <svg viewBox="0 0 32 32" fill="currentColor" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.523.72 4.88 1.964 6.876L3.25 29l6.3-1.652A12.93 12.93 0 0 0 16.004 29C23.176 29 29 23.176 29 16.004 29 8.832 23.176 3 16.004 3zm0 23.62c-2.06 0-3.982-.604-5.6-1.644l-.402-.254-3.738.98.998-3.644-.262-.416a10.556 10.556 0 0 1-1.616-5.638c0-5.856 4.764-10.62 10.62-10.62 5.856 0 10.62 4.764 10.62 10.62 0 5.856-4.764 10.62-10.62 10.62zm5.826-7.954c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.52-.536-.716-.546h-.61c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.46.208 2.01.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.386.186-1.518-.08-.132-.292-.212-.612-.372z"/></svg>
+                  <span>${isEn ? "Ask on WhatsApp" : "اسأل على واتساب"}</span>
+                </a>
+                <button type="button" id="detailShareTasbeehBtn" aria-label="Share" class="py-2.5 px-3.5 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-ink-800 text-xs font-bold flex items-center justify-center gap-1">
+                  <i data-lucide="share-2" class="w-4 h-4"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -3660,7 +4066,9 @@ Review: ${comment}`
             renderPerfumeDetail();
             return;
           }
-          if (e.target.closest("#detailAddCartBtn") && activeDetailPerfumeId) {
+          const detailPerfumeBtn = e.target.closest("#detailAddCartBtn, #detailBuyNowBtn");
+          if (detailPerfumeBtn && activeDetailPerfumeId) {
+            const isBuyNow = detailPerfumeBtn.id === "detailBuyNowBtn";
             const p = PERFUMES.find(x => x.id === activeDetailPerfumeId);
             if (!p) return;
             const sz = state.selectedSizes[p.id] || state.defaultSize;
@@ -3673,15 +4081,16 @@ Review: ${comment}`
               variantEn: `${sz} ML`,
               price: p.prices[sz],
               image: BOTTLE_IMAGES[sz]
-            });
+            }, { buyNow: isBuyNow });
             return;
           }
           if (e.target.closest("#detailShareBtn") && activeDetailPerfumeId) {
             sharePerfumeLink(activeDetailPerfumeId);
             return;
           }
-          const addTasbeehBtn = e.target.closest("#detailAddTasbeehBtn");
+          const addTasbeehBtn = e.target.closest("#detailAddTasbeehBtn, #detailBuyTasbeehBtn");
           if (addTasbeehBtn && !addTasbeehBtn.disabled && activeDetailTasbeehId) {
+            const isBuyNow = addTasbeehBtn.id === "detailBuyTasbeehBtn";
             const item = TASBEEH_PRODUCTS.find(x => x.id === activeDetailTasbeehId);
             if (!item || item.stock === 0) return;
             addToCart({
@@ -3694,8 +4103,8 @@ Review: ${comment}`
               price: item.price,
               maxStock: item.stock,
               image: item.image
-            });
-            renderTasbeehDetail();
+            }, { buyNow: isBuyNow });
+            if (!isBuyNow) renderTasbeehDetail();
             return;
           }
           if (e.target.closest("#detailShareTasbeehBtn") && activeDetailTasbeehId) {
